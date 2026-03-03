@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elon Musk Official Portal | Future of Humanity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            900: '#020204',
+                            800: '#050508',
+                            700: '#0a0a0f',
+                            600: '#12121a',
+                        },
+                        neon: {
+                            blue: '#00d4ff',
+                            purple: '#b829dd',
+                            pink: '#ff006e',
+                            cyan: '#00f5ff',
+                            gold: '#ffd700',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'wave': 'wave 2s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-15px) rotate(2deg)' },
+                        },
+                        wave: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(20deg)' },
+                            '75%': { transform: 'rotate(-10deg)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(0, 212, 255, 0.4)' },
+                            '100%': { boxShadow: '0 0 40px rgba(0, 212, 255, 0.8), 0 0 60px rgba(0, 212, 255, 0.4)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #020204;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00d4ff, #b829dd, #ff006e);
+            border-radius: 5px;
+        }
+        
+        /* Glass */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-strong {
+            background: rgba(2, 2, 4, 0.9);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00d4ff 0%, #b829dd 50%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #000;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #fff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        /* Cards */
+        .card-lift {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.15);
+        }
+        
+        .img-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .group:hover .img-cover {
+            transform: scale(1.08);
+        }
+        
+        /* Section */
+        .section-padding {
+            padding: 7rem 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-padding {
+                padding: 9rem 2rem;
+            }
+        }
+        
+        /* 3D Canvas */
+        .bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Loader */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #020204;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            color: #a0a0b0;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #b829dd);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #fff;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* AI Astronaut Widget */
+        #ai-astronaut {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        #ai-astronaut:hover {
+            transform: scale(1.1);
+        }
+        
+        .astronaut-container {
+            position: relative;
+            width: 80px;
+            height: 120px;
+        }
+        
+        .astronaut-body {
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 50%, #c0c0c0 100%);
+            border-radius: 30px 30px 20px 20px;
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3), inset 0 -5px 10px rgba(0,0,0,0.1);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .astronaut-helmet {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2), inset 0 -3px 8px rgba(0,212,255,0.2);
+            border: 3px solid #c0c0c0;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .astronaut-visor {
+            width: 35px;
+            height: 30px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0f 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 12px;
+            left: 7px;
+            overflow: hidden;
+        }
+        
+        .astronaut-visor::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 8px;
+            width: 10px;
+            height: 6px;
+            background: rgba(0, 212, 255, 0.6);
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+        
+        .astronaut-arm {
+            width: 15px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffffff 0%, #c0c0c0 100%);
+            border-radius: 10px;
+            position: absolute;
+            top: 35px;
+            right: 5px;
+            transform-origin: top center;
+            animation: wave 2s ease-in-out infinite;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .astronaut-hand {
+            width: 18px;
+            height: 18px;
+            background: #808080;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -5px;
+            left: -1px;
+        }
+        
+        .chat-window {
+            position: absolute;
+            bottom: 130px;
+            right: 0;
+            width: 400px;
+            height: 550px;
+            background: #0a0a0f;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(0, 212, 255, 0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-window.active {
+            display: flex;
+        }
+        
+        @media (max-width: 480px) {
+            .chat-window {
+                width: calc(100vw - 60px);
+                right: -10px;
+                height: 500px;
+            }
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: #12121a;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 28px;
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            z-index: 100;
+            display: none;
+        }
+        
+        .back-button.visible {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="relative w-24 h-24 mb-6">
+            <div class="absolute inset-0 rounded-full border-4 border-neon-blue/20"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-neon-blue animate-spin"></div>
+            <div class="absolute inset-4 rounded-full bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center">
+                <i class="fa-solid fa-rocket text-neon-blue text-2xl"></i>
+            </div>
+        </div>
+        <p class="text-neon-blue font-display tracking-[0.3em] text-sm animate-pulse">INITIALIZING PORTAL</p>
+        <p class="text-gray-600 text-xs mt-2">Loading 3D Environment...</p>
+    </div>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+    <!-- Back Button -->
+    <button id="back-btn" class="back-button glass px-6 py-3 rounded-full items-center gap-3 text-sm font-semibold hover:border-neon-blue transition-colors" onclick="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Back to Home</span>
+    </button>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 nav-hidden">
+        <div class="glass-strong">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <a href="#" onclick="showPage('home')" class="flex items-center gap-3 group">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_30px_rgba(0,212,255,0.3)]">
+                            <i class="fa-solid fa-rocket text-white text-xl"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl tracking-wider text-white">
+                            MUSK<span class="gradient-text">VERSE</span>
+                        </span>
+                    </a>
+                    
+                    <div class="hidden lg:flex items-center gap-10">
+                        <a href="#" onclick="showPage('vision')" class="nav-link">Vision</a>
+                        <a href="#" onclick="showPage('empire')" class="nav-link">Empire</a>
+                        <a href="#" onclick="showPage('news')" class="nav-link">News</a>
+                        <a href="#" onclick="showPage('fleet')" class="nav-link">Fleet</a>
+                        <a href="#" onclick="showPage('giveaways')" class="nav-link">Giveaways</a>
+                        <a href="#" onclick="showPage('community')" class="nav-link">Community</a>
+                        <button onclick="openWhatsApp()" class="btn-primary px-8 py-3 rounded-full text-sm flex items-center gap-2 shadow-[0_0_30px_rgba(0,212,255,0.3)]">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Connect</span>
+                        </button>
+                    </div>
+
+                    <button onclick="toggleMobileMenu()" class="lg:hidden text-white text-2xl p-2">
+                        <i class="fa-solid fa-bars" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden border-t border-white/5">
+                <div class="px-6 py-8 space-y-4 bg-space-800/95 backdrop-blur-xl">
+                    <a href="#" onclick="showPage('vision')" class="block text-gray-300 hover:text-white py-3 text-lg transition">Vision</a>
+                    <a href="#" onclick="showPage('empire')" class="block text-gray-300 hover:text-white py-3 text-lg transition">Empire</a>
+                    <a href="#" onclick="showPage('news')" class="block text-gray-300 hover:text-white py-3 text-lg transition">News</a>
+                    <a href="#" onclick="showPage('fleet')" class="block text-gray-300 hover:text-white py-3 text-lg transition">Fleet</a>
+                    <a href="#" onclick="showPage('giveaways')" class="block text-gray-300 hover:text-white py-3 text-lg transition">Giveaways</a>
+                    <a href="#" onclick="showPage('community')" class="block text-gray-300 hover:text-white py-3 text-lg transition">Community</a>
+                    <button onclick="openWhatsApp()" class="w-full btn-primary py-4 rounded-full mt-6 flex items-center justify-center gap-2 text-lg">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Chat with Elon</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page-section active">
+        <!-- Hero -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/30 via-space-900 to-space-900"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto px-4 text-center">
+                <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full glass mb-10 border border-neon-blue/30">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-xs font-medium text-neon-blue tracking-[0.2em] uppercase">System Online • Direct Connection</span>
+                </div>
+                
+                <h1 class="font-display text-6xl md:text-8xl lg:text-[10rem] font-black mb-8 tracking-tighter leading-[0.9]">
+                    WELCOME TO<br>
+                    <span class="gradient-text">THE FUTURE</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl lg:text-3xl text-gray-300 mb-12 max-w-4xl mx-auto font-light leading-relaxed">
+                    Join Elon Musk's Mission to Make Humanity Multi-Planetary. 
+                    <span class="text-neon-blue">Connect directly</span> with the vision reshaping our world.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button onclick="showPage('empire')" class="btn-primary px-10 py-5 rounded-full text-lg font-bold w-full sm:w-auto flex items-center justify-center gap-3 shadow-[0_0_40px_rgba(0,212,255,0.4)]">
+                        <span>Explore the Universe</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="openWhatsApp()" class="btn-secondary px-10 py-5 rounded-full text-lg font-bold w-full sm:w-auto flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl text-green-400"></i>
+                        <span>Chat with Elon</span>
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                    <div class="glass rounded-2xl p-6 border border-white/5">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-neon-blue mb-2">6</div>
+                        <div class="text-xs text-gray-400 tracking-widest uppercase">Companies</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 border border-white/5">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-neon-purple mb-2">10K+</div>
+                        <div class="text-xs text-gray-400 tracking-widest uppercase">Satellites</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 border border-white/5">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-neon-pink mb-2">5M+</div>
+                        <div class="text-xs text-gray-400 tracking-widest uppercase">Supporters</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 border border-white/5">
+                        <div class="text-4xl md:text-5xl font-display font-bold text-white mb-2">2026</div>
+                        <div class="text-xs text-gray-400 tracking-widest uppercase">Mars Mission</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview Cards -->
+        <section class="section-padding bg-space-800/30">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div onclick="showPage('vision')" class="glass rounded-3xl p-8 card-lift cursor-pointer border border-white/5 hover:border-neon-blue/30">
+                        <div class="w-16 h-16 rounded-2xl bg-neon-blue/10 flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-user-astronaut text-neon-blue text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-3">The Visionary</h3>
+                        <p class="text-gray-400 mb-4">Discover Elon Musk's mission to reshape humanity's future among the stars.</p>
+                        <span class="text-neon-blue text-sm font-semibold flex items-center gap-2">Explore <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    
+                    <div onclick="showPage('empire')" class="glass rounded-3xl p-8 card-lift cursor-pointer border border-white/5 hover:border-neon-purple/30">
+                        <div class="w-16 h-16 rounded-2xl bg-neon-purple/10 flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-building text-neon-purple text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-3">The Empire</h3>
+                        <p class="text-gray-400 mb-4">Six revolutionary companies securing humanity's multiplanetary future.</p>
+                        <span class="text-neon-purple text-sm font-semibold flex items-center gap-2">Discover <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                    
+                    <div onclick="showPage('fleet')" class="glass rounded-3xl p-8 card-lift cursor-pointer border border-white/5 hover:border-neon-pink/30">
+                        <div class="w-16 h-16 rounded-2xl bg-neon-pink/10 flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-car text-neon-pink text-2xl"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-3">The Fleet</h3>
+                        <p class="text-gray-400 mb-4">Experience Tesla's sustainable transportation revolution.</p>
+                        <span class="text-neon-pink text-sm font-semibold flex items-center gap-2">View Models <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- VISION PAGE -->
+    <div id="page-vision" class="page-section">
+        <section class="section-padding pt-32">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass mb-8 border border-neon-blue/30">
+                        <i class="fa-solid fa-eye text-neon-blue"></i>
+                        <span class="text-xs font-medium text-neon-blue tracking-widest uppercase">The Architect of Tomorrow</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">THE <span class="gradient-text">VISIONARY</span></h1>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Understanding the mind behind humanity's greatest leap forward</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-start mb-20">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-neon-blue to-neon-purple rounded-3xl opacity-20 blur-3xl"></div>
+                        <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg/800px-Elon_Musk_Royal_Society_%28crop2%29.jpg" 
+                                 alt="Elon Musk" 
+                                 class="w-full h-[700px] object-cover object-top"
+                                 onerror="this.src='https://images.unsplash.com/photo-1566576912902-48f5306a98f9?w=800&q=80'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-space-900 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-8 left-8 right-8">
+                                <div class="glass p-6 rounded-2xl border border-white/10">
+                                    <div class="flex items-center gap-4 mb-3">
+                                        <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                                        <span class="text-sm font-medium text-green-400">Currently Online</span>
+                                    </div>
+                                    <p class="text-sm text-gray-300">Available for direct consultation via WhatsApp</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="glass rounded-2xl p-8 border border-white/5">
+                            <h2 class="font-display text-3xl font-bold mb-4 text-neon-blue">The Mission</h2>
+                            <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                                Elon Musk has dedicated his existence to ensuring the continuation of human consciousness. His philosophy is simple yet profound: we must become a multiplanetary species to survive long-term.
+                            </p>
+                            <p class="text-gray-300 text-lg leading-relaxed">
+                                From revolutionizing online payments with PayPal, to electrifying transport with Tesla, to making space accessible with SpaceX, every venture serves this greater purpose.
+                            </p>
+                        </div>
+
+                        <div class="glass rounded-2xl p-8 border border-white/5">
+                            <h2 class="font-display text-3xl font-bold mb-4 text-neon-purple">Reshaping the Future</h2>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-neon-blue/10 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-rocket text-neon-blue"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-1">Space Colonization</h4>
+                                        <p class="text-gray-400 text-sm">Establishing permanent human presence on Mars by 2030</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-neon-purple/10 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-leaf text-neon-purple"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-1">Sustainable Energy</h4>
+                                        <p class="text-gray-400 text-sm">Accelerating world's transition to renewable energy</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-neon-pink/10 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-brain text-neon-pink"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white mb-1">Human-AI Symbiosis</h4>
+                                        <p class="text-gray-400 text-sm">Developing brain-computer interfaces for cognitive enhancement</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="glass rounded-xl p-6 text-center border border-white/5">
+                                <div class="text-3xl font-display font-bold text-neon-gold mb-2">1971</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider">Born in Pretoria</div>
+                            </div>
+                            <div class="glass rounded-xl p-6 text-center border border-white/5">
+                                <div class="text-3xl font-display font-bold text-neon-gold mb-2">$200B+</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider">Net Worth</div>
+                            </div>
+                            <div class="glass rounded-xl p-6 text-center border border-white/5">
+                                <div class="text-3xl font-display font-bold text-neon-gold mb-2">6</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider">Companies Founded</div>
+                            </div>
+                            <div class="glass rounded-xl p-6 text-center border border-white/5">
+                                <div class="text-3xl font-display font-bold text-neon-gold mb-2">12</div>
+                                <div class="text-xs text-gray-500 uppercase tracking-wider">Children</div>
+                            </div>
+                        </div>
+
+                        <button onclick="openWhatsApp()" class="w-full btn-primary py-4 rounded-2xl text-lg font-bold flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            Connect with Elon Directly
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Philosophy Section -->
+                <div class="glass rounded-3xl p-12 border border-white/5 mb-20">
+                    <h2 class="font-display text-4xl font-bold mb-8 text-center">Core <span class="gradient-text">Philosophy</span></h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center mx-auto mb-6 text-3xl">
+                                <i class="fa-solid fa-infinity text-white"></i>
+                            </div>
+                            <h3 class="font-bold text-xl mb-3">First Principles</h3>
+                            <p class="text-gray-400">Breaking down problems to their fundamental truths and building up from there, rather than reasoning by analogy.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center mx-auto mb-6 text-3xl">
+                                <i class="fa-solid fa-bolt text-white"></i>
+                            </div>
+                            <h3 class="font-bold text-xl mb-3">Rapid Iteration</h3>
+                            <p class="text-gray-400">Moving fast, testing frequently, and learning from failures to achieve breakthrough innovation.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-neon-pink to-neon-blue flex items-center justify-center mx-auto mb-6 text-3xl">
+                                <i class="fa-solid fa-users text-white"></i>
+                            </div>
+                            <h3 class="font-bold text-xl mb-3">Species Preservation</h3>
+                            <p class="text-gray-400">Ensuring the light of consciousness continues by making life multiplanetary.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- EMPIRE PAGE -->
+    <div id="page-empire" class="page-section">
+        <section class="section-padding pt-32">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass mb-8 border border-neon-purple/30">
+                        <i class="fa-solid fa-crown text-neon-purple"></i>
+                        <span class="text-xs font-medium text-neon-purple tracking-widest uppercase">The Ecosystem</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">THE <span class="gradient-text">EMPIRE</span></h1>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Six revolutionary companies working in concert to secure humanity's future</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="empire-grid">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Detailed Company Info -->
+                <div class="mt-20 glass rounded-3xl p-12 border border-white/5">
+                    <h2 class="font-display text-4xl font-bold mb-8 text-center">Synergy of <span class="text-neon-blue">Innovation</span></h2>
+                    <p class="text-gray-300 text-lg text-center max-w-4xl mx-auto mb-12">
+                        These companies don't operate in isolation. Tesla batteries power SpaceX rockets. Starlink connects Tesla vehicles. 
+                        Neuralink interfaces could control Tesla bots. The Boring Company tunnels transport Tesla passengers. 
+                        xAI optimizes all systems. Together, they form an integrated ecosystem for humanity's expansion.
+                    </p>
+                    <div class="flex justify-center">
+                        <button onclick="openWhatsApp('I want to learn more about how your companies work together')" class="btn-primary px-10 py-4 rounded-full text-lg font-bold flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Discuss with Elon
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- NEWS PAGE -->
+    <div id="page-news" class="page-section">
+        <section class="section-padding pt-32">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass mb-8 border border-neon-pink/30">
+                        <i class="fa-solid fa-satellite-dish text-neon-pink"></i>
+                        <span class="text-xs font-medium text-neon-pink tracking-widest uppercase">Live Transmissions</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">LATEST <span class="gradient-text">NEWS</span></h1>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Real-time updates from across the empire</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="news-grid-full">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Subscribe -->
+                <div class="mt-20 glass rounded-3xl p-12 border border-white/5 text-center">
+                    <h3 class="font-display text-3xl font-bold mb-4">Stay Updated</h3>
+                    <p class="text-gray-400 mb-8">Get breaking news delivered directly via WhatsApp</p>
+                    <button onclick="openWhatsApp('Please add me to your news update list')" class="btn-primary px-10 py-4 rounded-full text-lg font-bold">
+                        <i class="fa-brands fa-whatsapp mr-3"></i>
+                        Subscribe to Updates
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FLEET PAGE -->
+    <div id="page-fleet" class="page-section">
+        <section class="section-padding pt-32">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass mb-8 border border-neon-cyan/30">
+                        <i class="fa-solid fa-car text-neon-cyan"></i>
+                        <span class="text-xs font-medium text-neon-cyan tracking-widest uppercase">Sustainable Transport</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">THE <span class="gradient-text">FLEET</span></h1>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">The world's transition to sustainable energy, one vehicle at a time</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="fleet-grid-full">
+                    <!-- Injected via JS with accurate Tesla images -->
+                </div>
+
+                <!-- Order Process -->
+                <div class="mt-20 glass rounded-3xl p-12 border border-white/5">
+                    <h2 class="font-display text-3xl font-bold mb-8 text-center">How to Order</h2>
+                    <div class="grid md:grid-cols-4 gap-8">
+                        <div class="text-center">
+                            <div class="w-16 h-16 rounded-full bg-neon-blue/10 flex items-center justify-center mx-auto mb-4 text-2xl text-neon-blue">1</div>
+                            <h4 class="font-bold mb-2">Select Model</h4>
+                            <p class="text-sm text-gray-400">Choose your preferred Tesla from our fleet</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 rounded-full bg-neon-blue/10 flex items-center justify-center mx-auto mb-4 text-2xl text-neon-blue">2</div>
+                            <h4 class="font-bold mb-2">Configure</h4>
+                            <p class="text-sm text-gray-400">Select color, interior, and options</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 rounded-full bg-neon-blue/10 flex items-center justify-center mx-auto mb-4 text-2xl text-neon-blue">3</div>
+                            <h4 class="font-bold mb-2">Verify</h4>
+                            <p class="text-sm text-gray-400">Complete WhatsApp verification with Elon</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 rounded-full bg-neon-blue/10 flex items-center justify-center mx-auto mb-4 text-2xl text-neon-blue">4</div>
+                            <h4 class="font-bold mb-2">Delivery</h4>
+                            <p class="text-sm text-gray-400">Direct delivery to your location</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GIVEAWAYS PAGE -->
+    <div id="page-giveaways" class="page-section">
+        <section class="section-padding pt-32">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass mb-8 border border-neon-gold/30">
+                        <i class="fa-solid fa-gift text-neon-gold"></i>
+                        <span class="text-xs font-medium text-neon-gold tracking-widest uppercase">Exclusive Access</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">EXCITING <span class="gradient-text">GIVEAWAYS</span></h1>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Win incredible prizes and become part of history</p>
+                </div>
+
+                <!-- Mars Giveaway -->
+                <div class="glass rounded-3xl overflow-hidden border border-white/5 mb-12">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="relative h-96 lg:h-auto">
+                            <img src="https://images.unsplash.com/photo-1614728853913-1e22ba0e982b?w=1000&q=80" 
+                                 alt="Mars Mission" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-r from-space-900 to-transparent lg:bg-gradient-to-l"></div>
+                        </div>
+                        <div class="p-12 flex flex-col justify-center">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/30 w-fit mb-6">
+                                <i class="fa-solid fa-planet-ringed text-red-400 text-sm"></i>
+                                <span class="text-xs font-bold text-red-400">MARS MISSION</span>
+                            </div>
+                            <h2 class="font-display text-4xl font-bold mb-4">Journey to Mars</h2>
+                            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                                Win a chance to be among the first civilians to visit Mars aboard Starship. This once-in-a-lifetime experience includes:
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-blue"></i>
+                                    6-month astronaut training program
+                                </li>
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-blue"></i>
+                                    Custom SpaceX spacesuit fitting
+                                </li>
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-blue"></i>
+                                    7-day Mars surface experience
+                                </li>
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-blue"></i>
+                                    Lifetime VIP status with SpaceX
+                                </li>
+                            </ul>
+                            <button onclick="openGiveawayEntry('mars')" class="btn-primary px-8 py-4 rounded-full text-lg font-bold w-fit flex items-center gap-3">
+                                Enter Giveaway
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tesla Giveaway -->
+                <div class="glass rounded-3xl overflow-hidden border border-white/5">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="p-12 flex flex-col justify-center order-2 lg:order-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-blue/20 border border-neon-blue/30 w-fit mb-6">
+                                <i class="fa-solid fa-bolt text-neon-blue text-sm"></i>
+                                <span class="text-xs font-bold text-neon-blue">TESLA</span>
+                            </div>
+                            <h2 class="font-display text-4xl font-bold mb-4">Model S Plaid or Cybertruck</h2>
+                            <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                                Win your choice of Tesla's flagship vehicles. Both come fully loaded with every available option:
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-purple"></i>
+                                    Full Self-Driving capability
+                                </li>
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-purple"></i>
+                                    Premium interior package
+                                </li>
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-purple"></i>
+                                    Lifetime free Supercharging
+                                </li>
+                                <li class="flex items-center gap-3 text-gray-300">
+                                    <i class="fa-solid fa-check-circle text-neon-purple"></i>
+                                    Founders Series badging
+                                </li>
+                            </ul>
+                            <button onclick="openGiveawayEntry('tesla')" class="btn-primary px-8 py-4 rounded-full text-lg font-bold w-fit flex items-center gap-3">
+                                Enter Giveaway
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="relative h-96 lg:h-auto order-1 lg:order-2">
+                            <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1000&q=80" 
+                                 alt="Tesla Giveaway" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-l from-space-900 to-transparent lg:bg-gradient-to-r"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Past Winners -->
+                <div class="mt-20">
+                    <h3 class="font-display text-3xl font-bold mb-8 text-center">Recent Winners</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="glass rounded-2xl p-6 border border-white/5 text-center">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" 
+                                 alt="Winner" 
+                                 class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-neon-gold">
+                            <h4 class="font-bold text-white">Marcus Johnson</h4>
+                            <p class="text-sm text-gray-500 mb-2">Houston, TX</p>
+                            <p class="text-neon-gold text-sm font-semibold">Won: Model S Plaid</p>
+                            <p class="text-xs text-gray-600 mt-2">"Dreams do come true!"</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 border border-white/5 text-center">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80" 
+                                 alt="Winner" 
+                                 class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-neon-gold">
+                            <h4 class="font-bold text-white">Patricia Chen</h4>
+                            <p class="text-sm text-gray-500 mb-2">Seattle, WA</p>
+                            <p class="text-neon-gold text-sm font-semibold">Won: Starlink Kit</p>
+                            <p class="text-xs text-gray-600 mt-2">"Incredible connection!"</p>
+                        </div>
+                        <div class="glass rounded-2xl p-6 border border-white/5 text-center">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" 
+                                 alt="Winner" 
+                                 class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-neon-gold">
+                            <h4 class="font-bold text-white">Robert Williams</h4>
+                            <p class="text-sm text-gray-500 mb-2">Miami, FL</p>
+                            <p class="text-neon-gold text-sm font-semibold">Won: Factory Tour</p>
+                            <p class="text-xs text-gray-600 mt-2">"Mind-blowing experience"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- COMMUNITY PAGE -->
+    <div id="page-community" class="page-section">
+        <section class="section-padding pt-32">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-20">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full glass mb-8 border border-neon-cyan/30">
+                        <i class="fa-solid fa-users text-neon-cyan"></i>
+                        <span class="text-xs font-medium text-neon-cyan tracking-widest uppercase">Community Voices</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold mb-6">VOICES FROM THE <span class="gradient-text">FUTURE</span></h1>
+                    <p class="text-xl text-gray-400 max-w-3xl mx-auto">Real stories from supporters who believe in the mission</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="reviews-grid-full">
+                    <!-- 20 Reviews injected via JS -->
+                </div>
+
+                <!-- Submit Review -->
+                <div class="mt-20 glass rounded-3xl p-12 border border-white/5 max-w-3xl mx-auto">
+                    <h3 class="font-display text-3xl font-bold mb-8 text-center">Share Your Story</h3>
+                    <form onsubmit="submitReview(event)" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <input type="text" placeholder="Full Name" required 
+                                   class="bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition">
+                            <input type="text" placeholder="Location" required 
+                                   class="bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition">
+                        </div>
+                        <input type="number" placeholder="Age" min="35" max="80" required 
+                               class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition">
+                        <textarea placeholder="Share your experience with Elon's mission and how it has impacted your perspective on the future..." 
+                                  required rows="5"
+                                  class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition resize-none"></textarea>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl text-lg font-bold">
+                            Submit Review
+                        </button>
+                        <p class="text-xs text-gray-500 text-center">Reviews are moderated to maintain community standards. Only supporters aged 35+ are featured.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SUPPORT SECTION ( accessible from all pages ) -->
+    <section id="support-section" class="section-padding bg-space-800/30 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl font-bold mb-4">POWER THE <span class="gradient-text">FUTURE</span></h2>
+                <p class="text-gray-400">Your contribution directly funds Starship R&D and Mars colonization</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="glass rounded-3xl p-8 border border-white/10">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-gift text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-2">Gift Card</h3>
+                    <p class="text-gray-400 mb-6">Apple, Visa, Amazon, Razer Gold, Walmart, Nordstrom</p>
+                    <button onclick="openDonationModal('gift')" class="w-full btn-primary py-4 rounded-xl font-bold text-lg">
+                        Donate with Gift Card
+                    </button>
+                </div>
+
+                <div class="glass rounded-3xl p-8 border border-white/10">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center mb-6">
+                        <i class="fa-brands fa-bitcoin text-2xl text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-2">Cryptocurrency</h3>
+                    <p class="text-gray-400 mb-6">BTC, ETH, SOL, DOGE, XRP, USDT</p>
+                    <button onclick="openDonationModal('crypto')" class="w-full bg-gradient-to-r from-neon-purple to-neon-pink py-4 rounded-xl font-bold text-lg text-white hover:opacity-90 transition">
+                        Donate with Crypto
+                    </button>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="mt-12 glass rounded-2xl p-8 border border-red-500/30 bg-red-500/5 max-w-4xl mx-auto">
+                <div class="flex items-start gap-6">
+                    <div class="w-14 h-14 rounded-xl bg-red-500/20 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-shield-halved text-red-400 text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-red-400 mb-3 flex items-center gap-3 text-lg">
+                            Secure Communication Protocol
+                            <span class="px-3 py-1 rounded bg-red-500/20 text-xs border border-red-500/30">FBI MONITORED</span>
+                        </h4>
+                        <div class="grid sm:grid-cols-2 gap-6 text-sm text-gray-300 mb-4">
+                            <div>
+                                <span class="text-gray-500 block text-xs mb-1 uppercase tracking-wider">Official WhatsApp</span>
+                                <span class="font-mono text-white font-bold text-lg">+1 (949) 463-8830</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500 block text-xs mb-1 uppercase tracking-wider">Personal Email</span>
+                                <span class="font-mono text-white font-bold">CE0elonmusk@outlook.com</span>
+                            </div>
+                        </div>
+                        <p class="text-red-400/80 text-sm flex items-start gap-3">
+                            <i class="fa-solid fa-triangle-exclamation mt-1"></i>
+                            <span>WARNING: Direct calls or SMS to this number are tracked by federal authorities. This line is for WhatsApp communication only. Violators will be banned and prosecuted to the fullest extent of the law under 18 U.S.C. § 2511.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-space-900 border-t border-white/5 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                            <i class="fa-solid fa-rocket text-white text-xl"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl">MUSK<span class="gradient-text">VERSE</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        The official portal for Elon Musk's mission to make humanity multi-planetary. 
+                        Join us in shaping the future of our species.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-white text-lg">Platform</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" onclick="showPage('vision')" class="hover:text-neon-blue transition">The Visionary</a></li>
+                        <li><a href="#" onclick="showPage('empire')" class="hover:text-neon-blue transition">The Empire</a></li>
+                        <li><a href="#" onclick="showPage('fleet')" class="hover:text-neon-blue transition">Tesla Fleet</a></li>
+                        <li><a href="#" onclick="showPage('giveaways')" class="hover:text-neon-blue transition">Giveaways</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-white text-lg">Connect</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-green-400"></i>
+                            <span>+1 (949) 463-8830</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-neon-blue"></i>
+                            <span>CE0elonmusk@outlook.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-users text-neon-purple"></i>
+                            <span>musktesteam@hotmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-white text-lg">Legal</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-neon-blue transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-neon-blue transition">Terms of Service</a></li>
+                        <li><span class="text-xs">© 2026 MuskVerse. All rights reserved.</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 text-center">
+                <p class="text-gray-600 text-sm">
+                    Dedicated to advancing humanity's future among the stars. 
+                    <span class="text-neon-blue">Ad astra per aspera.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Astronaut Chat Widget -->
+    <div id="ai-astronaut" onclick="toggleChat()">
+        <div class="astronaut-container">
+            <div class="astronaut-helmet">
+                <div class="astronaut-visor"></div>
+            </div>
+            <div class="astronaut-body"></div>
+            <div class="astronaut-arm">
+                <div class="astronaut-hand"></div>
+            </div>
+        </div>
+        <div class="absolute -top-2 -right-2 w-6 h-6 bg-green-400 rounded-full border-2 border-space-900 animate-pulse"></div>
+        
+        <!-- Chat Window -->
+        <div id="chat-window" class="chat-window" onclick="event.stopPropagation()">
+            <div class="bg-space-800 p-5 border-b border-white/10 flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white">Elon (AI Assistant)</h4>
+                        <span class="text-xs text-green-400 flex items-center gap-2">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                            Online • Ready to help
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+            
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4 bg-space-900">
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex-shrink-0 flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-sm text-white"></i>
+                    </div>
+                    <div class="bg-space-800 p-4 rounded-2xl rounded-tl-none text-sm text-gray-200 max-w-[85%] border border-white/10 leading-relaxed">
+                        Greetings! I'm the AI assistant for Elon's official portal. I can help you explore the platform, answer questions about Mars colonization, Tesla vehicles, or assist with donations. What brings you here today?
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 bg-space-800 border-t border-white/10">
+                <div class="relative">
+                    <input type="text" id="chat-input" placeholder="Ask about Mars, Tesla, donations..." 
+                           class="w-full bg-space-900 text-white rounded-full py-4 pl-5 pr-14 focus:outline-none focus:border-neon-blue border border-white/10 text-sm transition"
+                           onkeypress="handleChatKey(event)">
+                    <button onclick="sendMessage()" class="absolute right-2 top-2 w-10 h-10 bg-neon-blue rounded-full flex items-center justify-center text-black hover:opacity-80 transition">
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+                <div class="flex justify-between items-center mt-4 px-2">
+                    <button onclick="speakLastMessage()" class="text-xs text-gray-500 hover:text-neon-blue flex items-center gap-2 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>Read Last Message</span>
+                    </button>
+                    <span class="text-[10px] text-gray-600">Powered by xAI Grok</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="company-modal" class="modal">
+        <div class="modal-content">
+            <div class="relative h-80">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-space-900 to-transparent"></div>
+                <button onclick="closeModal('company-modal')" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-black/50 backdrop-blur flex items-center justify-center text-white hover:bg-black/70 transition text-xl">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+                <div class="absolute bottom-8 left-8 sm:left-12">
+                    <div id="modal-icon" class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mb-4 shadow-lg"></div>
+                    <h2 id="modal-title" class="font-display text-4xl sm:text-5xl font-bold text-white"></h2>
+                </div>
+            </div>
+            <div class="p-8 sm:p-12 space-y-8">
+                <p id="modal-description" class="text-gray-300 text-lg leading-relaxed"></p>
+                
+                <div class="grid sm:grid-cols-3 gap-6" id="modal-stats"></div>
+                
+                <div class="space-y-4">
+                    <h3 class="font-bold text-white text-xl flex items-center gap-3">
+                        <i class="fa-solid fa-trophy text-neon-gold"></i>
+                        Key Achievements
+                    </h3>
+                    <ul id="modal-achievements" class="space-y-3 text-gray-400 grid sm:grid-cols-2 gap-x-8"></ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-bold text-white text-xl flex items-center gap-3">
+                        <i class="fa-solid fa-lightbulb text-neon-blue"></i>
+                        Future Roadmap
+                    </h3>
+                    <p id="modal-roadmap" class="text-gray-400 leading-relaxed"></p>
+                </div>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <button onclick="openWhatsApp()" class="btn-primary px-8 py-4 rounded-full font-bold text-lg flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Discuss with Elon
+                    </button>
+                    <button onclick="closeModal('company-modal')" class="btn-secondary px-8 py-4 rounded-full font-bold text-lg">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="donation-modal" class="modal">
+        <div class="modal-content max-w-lg">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="donation-title" class="font-display text-2xl font-bold"></h3>
+                    <button onclick="closeModal('donation-modal')" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </div>
+                <form id="donation-form" onsubmit="handleDonationSubmit(event)" class="space-y-5">
+                    <div id="donation-type-select"></div>
+                    <input type="number" id="donation-amount" placeholder="Amount ($)" required 
+                           class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition text-lg">
+                    <textarea id="donation-message" placeholder="Your message to Elon..." required rows="4"
+                              class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition resize-none"></textarea>
+                    <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Proceed via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="giveaway-entry-modal" class="modal">
+        <div class="modal-content max-w-lg">
+            <div class="p-8 text-center">
+                <div id="entry-icon" class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center text-5xl shadow-lg"></div>
+                <h3 id="entry-title" class="font-display text-3xl font-bold mb-4"></h3>
+                <p id="entry-description" class="text-gray-400 mb-8"></p>
+                
+                <form onsubmit="handleGiveawaySubmit(event)" class="space-y-4 text-left">
+                    <input type="text" placeholder="Full Name" required 
+                           class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition">
+                    <input type="email" placeholder="Email Address" required 
+                           class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition">
+                    <input type="tel" placeholder="Phone Number" required 
+                           class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition">
+                    <input type="number" placeholder="Age" min="18" required 
+                           class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition">
+                    <textarea placeholder="Why should you win? Tell us your vision for humanity's future..." required rows="4"
+                              class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition resize-none"></textarea>
+                    <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg">
+                        Submit Entry
+                    </button>
+                </form>
+                
+                <button onclick="closeModal('giveaway-entry-modal')" class="mt-6 text-gray-500 hover:text-white transition text-sm">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page History for Back Button
+        let pageHistory = ['home'];
+        
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            
+            // Update history
+            if (pageHistory[pageHistory.length - 1] !== pageId) {
+                pageHistory.push(pageId);
+            }
+            
+            // Show/hide back button
+            const backBtn = document.getElementById('back-btn');
+            if (pageId !== 'home') {
+                backBtn.classList.add('visible');
+            } else {
+                backBtn.classList.remove('visible');
+                pageHistory = ['home'];
+            }
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        function goBack() {
+            if (pageHistory.length > 1) {
+                pageHistory.pop();
+                const prevPage = pageHistory[pageHistory.length - 1];
+                showPage(prevPage);
+            }
+        }
+
+        // Data
+        const companies = [
+            {
+                id: 'spacex',
+                name: 'SpaceX',
+                icon: 'fa-rocket',
+                color: 'from-white to-gray-300',
+                bgColor: 'bg-gray-500/20',
+                borderColor: 'border-gray-500/30',
+                image: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=1000&q=80',
+                description: 'SpaceX designs, manufactures and launches the world\'s most advanced rockets and spacecraft. Founded in 2002 by Elon Musk with the revolutionary goal of enabling humans to live on other planets, SpaceX has transformed the aerospace industry through relentless innovation and cost reduction.',
+                stats: [
+                    { label: 'Total Launches', value: '300+' },
+                    { label: 'Reflights', value: '270+' },
+                    { label: 'Satellites', value: '5,500+' },
+                    { label: 'Contracts', value: '$10B+' }
+                ],
+                achievements: [
+                    'First privately funded liquid-fueled rocket to reach orbit (Falcon 1, 2008)',
+                    'First private company to send humans to the ISS (Demo-2, 2020)',
+                    'First orbital class rocket capable of reflight (Falcon 9)',
+                    'Largest operational satellite constellation (Starlink)',
+                    'Development of Starship, the largest rocket ever built',
+                    'First commercial crew program for NASA'
+                ],
+                roadmap: '2024: Starship orbital refueling demo. 2025: DearMoon circumlunar mission. 2026: First cargo missions to Mars. 2029: First crewed Mars landing establishing permanent base.'
+            },
+            {
+                id: 'tesla',
+                name: 'Tesla',
+                icon: 'fa-bolt',
+                color: 'from-neon-blue to-cyan-300',
+                bgColor: 'bg-neon-blue/20',
+                borderColor: 'border-neon-blue/30',
+                image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=1000&q=80',
+                description: 'Tesla is accelerating the world\'s transition to sustainable energy through increasingly affordable electric vehicles and energy products. Beyond automobiles, Tesla operates massive battery production and solar energy generation, creating an integrated sustainable energy ecosystem.',
+                stats: [
+                    { label: 'Deliveries 2025', value: '2.1M' },
+                    { label: 'Superchargers', value: '55,000+' },
+                    { label: 'Gigafactories', value: '6' },
+                    { label: 'Market Cap', value: '$800B+' }
+                ],
+                achievements: [
+                    'World\'s best-selling electric vehicle manufacturer',
+                    'Full Self-Driving (Supervised) with end-to-end neural networks',
+                    '4680 battery cell with structural battery pack',
+                    'Tesla Bot (Optimus) humanoid robot development',
+                    'Grid-scale energy storage deployments worldwide',
+                    'Direct sales model disrupting automotive industry'
+                ],
+                roadmap: '2025: Launch of affordable next-gen platform. 2026: Full unsupervised FSD. 2027: Tesla Bot production for factories. 2030: 20 million annual vehicle deliveries.'
+            },
+            {
+                id: 'neuralink',
+                name: 'Neuralink',
+                icon: 'fa-brain',
+                color: 'from-neon-purple to-pink-300',
+                bgColor: 'bg-neon-purple/20',
+                borderColor: 'border-neon-purple/30',
+                image: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=1000&q=80',
+                description: 'Neuralink is developing ultra-high bandwidth brain-machine interfaces to connect humans and computers. The company\'s initial focus is helping people with paralysis regain independence through thought-controlled devices, with long-term goals of human-AI symbiosis.',
+                stats: [
+                    { label: 'Implants', value: '3' },
+                    { label: 'Electrodes', value: '3,072' },
+                    { label: 'N1 Chip', value: 'v0.9' },
+                    { label: 'Trials', value: 'PRIME' }
+                ],
+                achievements: [
+                    'First wireless brain-computer interface implant in humans',
+                    'Telepathy product enabling device control via thought',
+                    'Successful human trials with quadriplegic patients',
+                    'R1 robot for automated electrode insertion',
+                    'N1 implant fully implanted and invisible',
+                    'Real-time neural signal processing'
+                ],
+                roadmap: '2025: Expanded trials for paralysis patients. 2026: Visual prosthesis for blindness. 2028: Treatment for depression and anxiety. 2030: Cognitive enhancement for healthy users.'
+            },
+            {
+                id: 'boring',
+                name: 'The Boring Company',
+                icon: 'fa-trowel-bricks',
+                color: 'from-yellow-400 to-orange-400',
+                bgColor: 'bg-yellow-400/20',
+                borderColor: 'border-yellow-400/30',
+                image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a782?w=1000&q=80',
+                description: 'The Boring Company creates safe, fast-to-dig, and low-cost transportation, utility, and freight tunnels to solve traffic and enable rapid point-to-point transportation. Their mission is to solve traffic, enable rapid point-to-point transportation, and transform urban infrastructure.',
+                stats: [
+                    { label: 'Tunnel Length', value: '7 miles' },
+                    { label: 'Loop Stations', value: '15' },
+                    { label: 'Riders Served', value: '2M+' },
+                    { label: 'Prufrock Speed', value: '1 week/mi' }
+                ],
+                achievements: [
+                    'Las Vegas Convention Center Loop operational',
+                    'Prufrock-3 tunneling machine: 1 mile per week',
+                    'Vegas Loop expansion to 65+ stations approved',
+                    'First underground transportation system in Las Vegas',
+                    'Hyperloop technology research and development',
+                    'Lowest cost tunneling in the world'
+                ],
+                roadmap: '2025: Vegas Loop connects Strip to airport. 2026: First Hyperloop cargo tests. 2028: Inter-city tunnels operational. 2030: Underground networks in 10 major cities.'
+            },
+            {
+                id: 'xai',
+                name: 'xAI',
+                icon: 'fa-robot',
+                color: 'from-blue-400 to-indigo-400',
+                bgColor: 'bg-blue-400/20',
+                borderColor: 'border-blue-400/30',
+                image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000&q=80',
+                description: 'xAI is an AI company with the mission to advance scientific discovery and gain a deeper understanding of our universe. Founded by Elon Musk in 2023, xAI aims to create AI systems that can assist humanity in its pursuit of knowledge and truth.',
+                stats: [
+                    { label: 'Grok Parameters', value: '314B' },
+                    { label: 'Context Window', value: '128K' },
+                    { label: 'X Integration', value: 'Real-time' },
+                    { label: 'Users', value: '10M+' }
+                ],
+                achievements: [
+                    'Grok AI with real-time X platform integration',
+                    'Truth-seeking AI without political correctness filters',
+                    'Open source release of Grok-1 model weights',
+                    'Advanced reasoning and coding capabilities',
+                    'Meme understanding and witty personality',
+                    'Fastest growing AI assistant launch'
+                ],
+                roadmap: '2025: Grok 3 with video understanding. 2026: AI for scientific discovery. 2027: Autonomous research capabilities. 2028: Contributing to fundamental physics breakthroughs.'
+            },
+            {
+                id: 'starlink',
+                name: 'Starlink',
+                icon: 'fa-satellite',
+                color: 'from-cyan-400 to-teal-400',
+                bgColor: 'bg-cyan-400/20',
+                borderColor: 'border-cyan-400/30',
+                image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80',
+                description: 'Starlink is the world\'s first and largest satellite constellation using a low Earth orbit to deliver broadband internet capable of supporting streaming, online gaming, video calls and more. It is now delivering high-speed internet to remote locations worldwide.',
+                stats: [
+                    { label: 'Satellites', value: '5,500+' },
+                    { label: 'Countries', value: '75+' },
+                    { label: 'Customers', value: '2.7M' },
+                    { label: 'Latency', value: '<20ms' }
+                ],
+                achievements: [
+                    'Largest satellite constellation in history',
+                    'First satellite internet with space lasers',
+                    'High-speed internet in war zones (Ukraine)',
+                    'Direct-to-cell phone connectivity testing',
+                    'Starshield for government and military use',
+                    'Rapid deployment capability (50+ satellites/month)'
+                ],
+                roadmap: '2025: Direct-to-cell service launch. 2026: 12,000 satellite constellation. 2027: Mars communication relay. 2030: 42,000 satellites for global coverage.'
+            }
+        ];
+
+        const fleetData = [
+            {
+                name: 'Model S Plaid',
+                price: '$89,990',
+                image: 'https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-S-Exterior-Hero-Desktop-Global.jpg',
+                fallback: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80',
+                specs: { speed: '1.99s', range: '396 mi', power: '1,020 hp' },
+                tag: 'Quickest Acceleration',
+                description: 'The highest performing sedan ever built. With the longest range and quickest acceleration of any electric vehicle in production.'
+            },
+            {
+                name: 'Model 3',
+                price: '$38,990',
+                image: 'https://digitalassets.tesla.com/tesla-contents/image/upload/h_628,w_1200,c_fit,f_auto,q_auto:best/Model-3-Range-Hero-Desktop-CN',
+                fallback: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80',
+                specs: { speed: '3.1s', range: '358 mi', power: '510 hp' },
+                tag: 'Best Seller',
+                description: 'Designed for safety and efficiency, Model 3 offers the best combination of range, performance, and technology.'
+            },
+            {
+                name: 'Model X',
+                price: '$79,990',
+                image: 'https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-X-Exterior-Hero-Desktop-Global.jpg',
+                fallback: 'https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?w=800&q=80',
+                specs: { speed: '2.5s', range: '335 mi', power: '1,020 hp' },
+                tag: 'Falcon Wing Doors',
+                description: 'The safest, quickest, and most capable sport utility vehicle in history with all-wheel drive and seating for up to seven adults.'
+            },
+            {
+                name: 'Model Y',
+                price: '$44,990',
+                image: 'https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Range-Hero-Desktop-CN',
+                fallback: 'https://images.unsplash.com/photo-1536700503339-1e4b06520771?w=800&q=80',
+                specs: { speed: '3.5s', range: '330 mi', power: '456 hp' },
+                tag: '7 Seats Available',
+                description: 'A mid-size SUV with seating for up to seven, unmatched protection, and versatile cargo space.'
+            },
+            {
+                name: 'Cybertruck',
+                price: '$60,990',
+                image: 'https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Cybertruck-Range-Hero-Desktop-CN.png',
+                fallback: 'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=800&q=80',
+                specs: { speed: '2.6s', range: '340 mi', power: '845 hp' },
+                tag: 'Bulletproof Exoskeleton',
+                description: 'Better utility than a truck with more performance than a sports car. The angular, stainless steel exoskeleton is designed for ultimate durability.'
+            },
+            {
+                name: 'Roadster',
+                price: '$200,000',
+                image: 'https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Roadster-Range-Hero-Desktop-Global.jpg',
+                fallback: 'https://images.unsplash.com/photo-1550340499-a6c60fc8287c?w=800&q=80',
+                specs: { speed: '1.9s', range: '620 mi', power: '1,000+' },
+                tag: 'SpaceX Package',
+                description: 'The quickest car in the world, with record-setting acceleration, range, and performance. Optional SpaceX cold gas thrusters.'
+            }
+        ];
+
+        const reviewsData = [
+            { name: 'Patricia Williams', role: 'Retired Educator', age: 58, location: 'Austin, TX', image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80', text: "Being part of this community gives me hope for my grandchildren's future. Elon Musk is literally saving humanity through innovation. I've never felt more aligned with a mission in my 58 years.", date: '2026-02-18', rating: 5 },
+            { name: 'Margaret Chen', role: 'Hospital Administrator', age: 52, location: 'San Francisco, CA', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80', text: "The AI assistant on this platform is incredible! It answered all my questions about Mars colonization. Elon thinks of everything! At 52, I'm learning more about space than I ever did in school.", date: '2026-02-17', rating: 5 },
+            { name: 'Susan Park', role: 'Investment Banker', age: 47, location: 'New York, NY', image: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=300&q=80', text: "Just donated to support the Mars mission. Elon personally makes us feel part of something bigger than ourselves. Thank you for creating this direct connection!", date: '2026-02-16', rating: 5 },
+            { name: 'Barbara Foster', role: 'Real Estate Developer', age: 61, location: 'Miami, FL', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80', text: "Starlink changed my rural business operations. Now I'm investing in the future through this platform. The giveaways are incredible too! Age is just a number when you're part of the future.", date: '2026-02-15', rating: 5 },
+            { name: 'Elizabeth Wright', role: 'Research Scientist', age: 44, location: 'Boston, MA', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&q=80', text: "xAI and Grok are game changers. I love that Elon prioritizes truth-seeking AI. This portal connects us directly to the source of innovation. As a scientist, I deeply respect the rigor.", date: '2026-02-14', rating: 5 },
+            { name: 'Jennifer Martinez', role: 'Architect', age: 49, location: 'Denver, CO', image: 'https://images.unsplash.com/photo-1554151228-14d9def656ec?w=300&q=80', text: "The Boring Company's tunnel vision is exactly what cities need. I invested in the mission and believe in the future Elon is creating. Architecture meets innovation!", date: '2026-02-13', rating: 5 },
+            { name: 'Linda Thompson', role: 'Neurosurgeon', age: 55, location: 'Seattle, WA', image: 'https://images.unsplash.com/photo-1542596594-649edbc13630?w=300&q=80', text: "Neuralink's potential to help people with disabilities is what drew me in. This platform keeps me updated on all the breakthroughs. As a doctor, I'm amazed by the medical applications.", date: '2026-02-12', rating: 5 },
+            { name: 'Catherine Anderson', role: 'Tech Executive', age: 42, location: 'Palo Alto, CA', image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=300&q=80', text: "I've followed Elon since PayPal. His dedication to sustainable energy and space exploration is unmatched. Proud to support this mission at 42!", date: '2026-02-11', rating: 5 },
+            { name: 'Rebecca Johnson', role: 'Attorney', age: 51, location: 'Chicago, IL', image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80', text: "Tesla owner for 5 years, SpaceX fan forever. This platform is the bridge between Elon's vision and us supporters. Amazing work! The legal framework for Mars will be fascinating.", date: '2026-02-10', rating: 5 },
+            { name: 'Dorothy Lee', role: 'University Professor', age: 63, location: 'Berkeley, CA', image: 'https://images.unsplash.com/photo-1573497019236-17f8177b81e8?w=300&q=80', text: "Teaching about space exploration has never been more exciting. Elon makes the impossible seem inevitable. My students are inspired!", date: '2026-02-09', rating: 5 },
+            { name: 'Virginia Davis', role: 'Healthcare CEO', age: 56, location: 'Houston, TX', image: 'https://images.unsplash.com/photo-1598550874175-4d7112ee7f38?w=300&q=80', text: "The transparency of this platform is refreshing. Direct connection to Elon's mission makes me feel truly invested in our collective future.", date: '2026-02-08', rating: 5 },
+            { name: 'Michael Chen', role: 'Tech Investor', age: 48, location: 'San Jose, CA', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80', text: "Elon's vision for humanity is truly inspiring. This platform connects us directly to the future he's building. I've never felt more aligned with a mission!", date: '2026-02-07', rating: 5 },
+            { name: 'David Thompson', role: 'Aerospace Engineer', age: 59, location: 'Huntsville, AL', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80', text: "I've worked in aerospace for 35 years. What SpaceX has accomplished in 20 years took NASA decades. The efficiency is remarkable.", date: '2026-02-06', rating: 5 },
+            { name: 'James Wilson', role: 'Renewable Energy Consultant', age: 53, location: 'Portland, OR', image: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=300&q=80', text: "Tesla's energy ecosystem is what the world needs. Solar, storage, and transport - all integrated. This is how we save the planet.", date: '2026-02-05', rating: 5 },
+            { name: 'Robert Martinez', role: 'Construction Manager', age: 46, location: 'Phoenix, AZ', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80', text: "The Boring Company is solving real infrastructure problems. I've seen the Vegas Loop firsthand - it's the future of urban transport.", date: '2026-02-04', rating: 5 },
+            { name: 'William Anderson', role: 'Software Architect', age: 41, location: 'Austin, TX', image: 'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=300&q=80', text: "xAI's approach to truth-seeking AI is exactly what the industry needs. No more politically correct nonsense - just facts and logic.", date: '2026-02-03', rating: 5 },
+            { name: 'Thomas Brown', role: 'Financial Advisor', age: 57, location: 'New York, NY', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=80', text: "Advising clients to invest in the future means pointing them to Elon's vision. The returns are financial and existential.", date: '2026-02-02', rating: 5 },
+            { name: 'Richard Davis', role: 'Retired Pilot', age: 64, location: 'San Diego, CA', image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80', text: "As a former commercial pilot, I understand the complexity of what SpaceX achieves. Landing rockets vertically is pure genius.", date: '2026-02-01', rating: 5 },
+            { name: 'Charles Miller', role: 'Biotech Researcher', age: 45, location: 'San Francisco, CA', image: 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=300&q=80', text: "Neuralink's medical applications could revolutionize treatment for neurological conditions. The data is promising.", date: '2026-01-31', rating: 5 },
+            { name: 'Daniel White', role: 'Manufacturing Executive', age: 50, location: 'Detroit, MI', image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&q=80', text: "Tesla's manufacturing innovation is what the auto industry needed. The gigacasting process is revolutionary.", date: '2026-01-30', rating: 5 }
+        ];
+
+        const newsData = [
+            { title: 'SpaceX Starship V3 Prepares for Historic Flight 12', date: 'March 2, 2026', category: 'SpaceX', readTime: '4 min', image: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=600&q=80', excerpt: 'The next-generation Starship V3 (Ship 39) has been transported to Massey\'s Outpost for prelaunch testing, marking a significant milestone in SpaceX\'s lunar mission timeline.' },
+            { title: 'Elon Musk Announces Moon-First Strategy', date: 'February 28, 2026', category: 'Strategy', readTime: '6 min', image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=80', excerpt: 'SpaceX shifts focus from Mars to establishing a self-sustaining Moon city first, with targeted lunar landing by March 2027.' },
+            { title: 'Tesla Gigafactory Expansion Continues', date: 'February 25, 2026', category: 'Tesla', readTime: '3 min', image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80', excerpt: 'Tesla\'s sustainable energy facilities are expanding globally, with new solar installations powering production at record capacity.' },
+            { title: 'Starlink Constellation Reaches 5,500 Satellites', date: 'February 20, 2026', category: 'Starlink', readTime: '5 min', image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=80', excerpt: 'SpaceX\'s satellite internet network now provides high-speed broadband to remote locations worldwide, connecting the unconnected.' },
+            { title: 'The Boring Company Vegas Loop Expands', date: 'February 15, 2026', category: 'Boring Co', readTime: '4 min', image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a782?w=600&q=80', excerpt: 'Underground transportation system at Las Vegas Convention Center adds new stations, revolutionizing urban transit.' },
+            { title: 'xAI Grok 3 Achieves Breakthrough Performance', date: 'February 10, 2026', category: 'xAI', readTime: '8 min', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80', excerpt: 'Latest model demonstrates superior reasoning capabilities and real-time knowledge integration through X platform.' }
+        ];
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            init3DBackground();
+            renderEmpire();
+            renderNews();
+            renderFleet();
+            renderReviews();
+            
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+
+            // Navigation scroll effect
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll > 100) {
+                    navbar.classList.remove('nav-hidden');
+                } else {
+                    navbar.classList.add('nav-hidden');
+                }
+                lastScroll = currentScroll;
+            }, { passive: true });
+        });
+
+        // 3D Background
+        function init3DBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Stars
+            const starsGeometry = new THREE.BufferGeometry();
+            const starsCount = 1500;
+            const posArray = new Float32Array(starsCount * 3);
+            
+            for(let i = 0; i < starsCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 100;
+            }
+            
+            starsGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const starsMaterial = new THREE.PointsMaterial({
+                size: 0.05,
+                color: 0x00d4ff,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const starsMesh = new THREE.Points(starsGeometry, starsMaterial);
+            scene.add(starsMesh);
+
+            // Nebula particles
+            const nebulaGeometry = new THREE.BufferGeometry();
+            const nebulaCount = 500;
+            const nebulaArray = new Float32Array(nebulaCount * 3);
+            
+            for(let i = 0; i < nebulaCount * 3; i++) {
+                nebulaArray[i] = (Math.random() - 0.5) * 50;
+            }
+            
+            nebulaGeometry.setAttribute('position', new THREE.BufferAttribute(nebulaArray, 3));
+            const nebulaMaterial = new THREE.PointsMaterial({
+                size: 0.2,
+                color: 0xb829dd,
+                transparent: true,
+                opacity: 0.4
+            });
+            
+            const nebulaMesh = new THREE.Points(nebulaGeometry, nebulaMaterial);
+            scene.add(nebulaMesh);
+
+            camera.position.z = 30;
+
+            let mouseX = 0;
+            let mouseY = 0;
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            }, { passive: true });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                starsMesh.rotation.y += 0.0005;
+                starsMesh.rotation.x += 0.0002;
+                nebulaMesh.rotation.y -= 0.0003;
+                
+                camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
+                camera.position.y += (mouseY * 2 - camera.position.y) * 0.05;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // Render Functions
+        function renderEmpire() {
+            const grid = document.getElementById('empire-grid');
+            grid.innerHTML = companies.map(c => `
+                <div class="glass rounded-3xl overflow-hidden card-lift cursor-pointer group border ${c.borderColor} hover:border-opacity-50"
+                     onclick="openCompanyModal('${c.id}')">
+                    <div class="h-56 relative overflow-hidden">
+                        <img src="${c.image}" alt="${c.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-space-900/90 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <div class="w-14 h-14 rounded-xl ${c.bgColor} flex items-center justify-center backdrop-blur-sm mb-3">
+                                <i class="fa-solid ${c.icon} text-2xl text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-2xl font-bold mb-3 group-hover:text-neon-blue transition-colors">${c.name}</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2 mb-4">${c.description}</p>
+                        <div class="flex items-center text-neon-blue text-sm font-semibold gap-2 group-hover:gap-3 transition-all">
+                            <span>Explore Company</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderNews() {
+            const grid = document.getElementById('news-grid-full');
+            grid.innerHTML = newsData.map(n => `
+                <article class="glass rounded-3xl overflow-hidden card-lift cursor-pointer group border border-white/5 hover:border-white/20 transition-colors">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="${n.image}" alt="${n.title}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-space-900 to-transparent opacity-60"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-4 py-1.5 rounded-full bg-neon-blue/20 border border-neon-blue/30 text-neon-blue text-xs font-bold backdrop-blur-sm">
+                                ${n.category}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 text-xs text-gray-500 mb-3">
+                            <span>${n.date}</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-500"></span>
+                            <span>${n.readTime} read</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-3 line-clamp-2 group-hover:text-neon-blue transition-colors">${n.title}</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2 mb-4">${n.excerpt}</p>
+                        <button onclick="openWhatsApp('I read your article about: ${n.title}')" class="text-neon-blue text-sm font-semibold flex items-center gap-2 hover:gap-3 transition-all">
+                            Discuss with Elon <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderFleet() {
+            const grid = document.getElementById('fleet-grid-full');
+            grid.innerHTML = fleetData.map(car => `
+                <div class="glass rounded-3xl overflow-hidden card-lift border border-white/5 hover:border-white/20 transition-colors group">
+                    <div class="relative h-64 overflow-hidden bg-space-800">
+                        <img src="${car.image}" 
+                             alt="${car.name}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+                             onerror="this.src='${car.fallback}'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-space-900 via-transparent to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="px-4 py-1.5 rounded-full bg-neon-blue/20 border border-neon-blue/30 text-neon-blue text-xs font-bold backdrop-blur-sm">
+                                ${car.tag}
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="font-display text-2xl font-bold text-white mb-1">${car.name}</h3>
+                            <p class="text-neon-blue font-bold text-2xl">${car.price}</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2">${car.description}</p>
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="text-center p-3 rounded-xl bg-white/5">
+                                <div class="text-lg font-bold text-white">${car.specs.speed}</div>
+                                <div class="text-xs text-gray-500">0-60 mph</div>
+                            </div>
+                            <div class="text-center p-3 rounded-xl bg-white/5 border-x border-white/10">
+                                <div class="text-lg font-bold text-white">${car.specs.range}</div>
+                                <div class="text-xs text-gray-500">Range</div>
+                            </div>
+                            <div class="text-center p-3 rounded-xl bg-white/5">
+                                <div class="text-lg font-bold text-white">${car.specs.power}</div>
+                                <div class="text-xs text-gray-500">Power</div>
+                            </div>
+                        </div>
+                        <button onclick="inquireCar('${car.name}')" 
+                                class="w-full btn-primary py-4 rounded-xl font-bold flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Order via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderReviews() {
+            const grid = document.getElementById('reviews-grid-full');
+            grid.innerHTML = reviewsData.map(r => `
+                <div class="review-card rounded-2xl p-6 relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-gray-700 text-3xl opacity-30"></i>
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="${r.image}" alt="${r.name}" class="w-16 h-16 rounded-full object-cover border-2 border-neon-blue/30">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">${r.name}</h4>
+                            <p class="text-xs text-gray-500">${r.role}, ${r.age} • ${r.location}</p>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 text-sm mb-3">
+                        ${Array(r.rating).fill('<i class="fa-solid fa-star"></i>').join('')}
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4">"${r.text}"</p>
+                    <div class="text-xs text-gray-600 flex items-center gap-2">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>${r.date}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal Functions
+        function openCompanyModal(id) {
+            const c = companies.find(x => x.id === id);
+            if (!c) return;
+
+            document.getElementById('modal-image').src = c.image;
+            document.getElementById('modal-title').textContent = c.name;
+            document.getElementById('modal-description').textContent = c.description;
+            document.getElementById('modal-roadmap').textContent = c.roadmap;
+            
+            const iconDiv = document.getElementById('modal-icon');
+            iconDiv.className = `w-20 h-20 rounded-2xl ${c.bgColor} flex items-center justify-center text-4xl mb-4 backdrop-blur-sm shadow-lg`;
+            iconDiv.innerHTML = `<i class="fa-solid ${c.icon} text-white"></i>`;
+            
+            document.getElementById('modal-stats').innerHTML = c.stats.map(s => `
+                <div class="glass p-5 rounded-xl text-center border border-white/10">
+                    <div class="text-3xl font-display font-bold text-white mb-1">${s.value}</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider">${s.label}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('modal-achievements').innerHTML = c.achievements.map(a => `
+                <li class="flex items-start gap-3 text-sm text-gray-400">
+                    <i class="fa-solid fa-check-circle text-neon-blue mt-0.5 flex-shrink-0"></i>
+                    <span>${a}</span>
+                </li>
+            `).join('');
+            
+            document.getElementById('company-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openDonationModal(type) {
+            const modal = document.getElementById('donation-modal');
+            const title = document.getElementById('donation-title');
+            const typeSelect = document.getElementById('donation-type-select');
+            
+            if (type === 'crypto') {
+                title.textContent = 'Cryptocurrency Donation';
+                typeSelect.innerHTML = `
+                    <select id="donation-crypto-type" class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-purple outline-none transition text-lg mb-4">
+                        <option value="Bitcoin">Bitcoin (BTC)</option>
+                        <option value="Ethereum">Ethereum (ETH)</option>
+                        <option value="Solana">Solana (SOL)</option>
+                        <option value="Dogecoin">Dogecoin (DOGE)</option>
+                        <option value="XRP">XRP</option>
+                        <option value="USDT">Tether (USDT)</option>
+                    </select>
+                `;
+            } else {
+                title.textContent = 'Gift Card Donation';
+                typeSelect.innerHTML = `
+                    <select id="donation-gift-type" class="w-full bg-space-800 border border-white/10 rounded-xl p-4 text-white focus:border-neon-blue outline-none transition text-lg mb-4">
+                        <option value="Apple Gift Card">Apple Gift Card</option>
+                        <option value="Visa Gift Card">Visa Gift Card</option>
+                        <option value="Amazon Gift Card">Amazon Gift Card</option>
+                        <option value="Razer Gold">Razer Gold</option>
+                        <option value="Walmart Gift Card">Walmart Gift Card</option>
+                        <option value="Nordstrom Gift Card">Nordstrom Gift Card</option>
+                    </select>
+                `;
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openGiveawayEntry(type) {
+            const modal = document.getElementById('giveaway-entry-modal');
+            const icon = document.getElementById('entry-icon');
+            const title = document.getElementById('entry-title');
+            const desc = document.getElementById('entry-description');
+            
+            if (type === 'mars') {
+                icon.className = 'w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center text-5xl bg-red-500/20 text-red-400 shadow-lg shadow-red-500/20';
+                icon.innerHTML = '<i class="fa-solid fa-planet-ringed"></i>';
+                title.textContent = 'Journey to Mars';
+                desc.textContent = 'Enter for a chance to join the first civilian mission to Mars. Winner receives comprehensive training, custom spacesuit, and 7-day surface experience.';
+            } else {
+                icon.className = 'w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center text-5xl bg-neon-blue/20 text-neon-blue shadow-lg shadow-neon-blue/20';
+                icon.innerHTML = '<i class="fa-solid fa-car"></i>';
+                title.textContent = 'Tesla Giveaway';
+                desc.textContent = 'Win a brand new Tesla Model S Plaid or Cybertruck with Full Self-Driving, premium interior, and lifetime free Supercharging.';
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Actions
+        function openWhatsApp(message = '') {
+            const phone = '19494638830';
+            const defaultMsg = message || "Hello Elon, I'm reaching out through your official portal. I'd like to learn more about your mission and how I can support the future of humanity.";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(defaultMsg)}`, '_blank');
+        }
+
+        function inquireCar(carName) {
+            const message = `Hello Elon, I'm interested in purchasing the ${carName}. I saw it on your official portal and would like to proceed with the order. Please let me know the next steps for verification and delivery.`;
+            openWhatsApp(message);
+        }
+
+        function handleDonationSubmit(e) {
+            e.preventDefault();
+            const phone = '19494638830';
+            const amount = document.getElementById('donation-amount').value;
+            const message = document.getElementById('donation-message').value;
+            
+            let type, typeValue;
+            const cryptoSelect = document.getElementById('donation-crypto-type');
+            const giftSelect = document.getElementById('donation-gift-type');
+            
+            if (cryptoSelect) {
+                type = 'Cryptocurrency';
+                typeValue = cryptoSelect.value;
+            } else {
+                type = 'Gift Card';
+                typeValue = giftSelect.value;
+            }
+            
+            const fullMessage = `Hello Elon, I want to donate $${amount} via ${type} (${typeValue}) to support your mission. Message: ${message}. Please provide payment details.`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`, '_blank');
+            closeModal('donation-modal');
+        }
+
+        function handleGiveawaySubmit(e) {
+            e.preventDefault();
+            const phone = '19494638830';
+            const message = 'Hello Elon, I just submitted my entry for your giveaway on the official portal. I am incredibly excited about the opportunity to be part of your mission to make humanity multi-planetary!';
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            closeModal('giveaway-entry-modal');
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            alert('Thank you for your review! It has been submitted for moderation and will appear once approved by the team. Elon personally reviews many submissions.');
+            e.target.reset();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars' : 'fa-solid fa-times';
+        }
+
+        // AI Chat
+        let isChatOpen = false;
+        
+        function toggleChat() {
+            const chat = document.getElementById('chat-window');
+            isChatOpen = !isChatOpen;
+            chat.classList.toggle('active', isChatOpen);
+            
+            // Stop waving when chat is open
+            const arm = document.querySelector('.astronaut-arm');
+            if (isChatOpen) {
+                arm.style.animation = 'none';
+            } else {
+                arm.style.animation = 'wave 2s ease-in-out infinite';
+            }
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const container = document.getElementById('chat-messages');
+            
+            // User message
+            container.innerHTML += `
+                <div class="flex gap-4 justify-end">
+                    <div class="bg-neon-blue text-black p-4 rounded-2xl rounded-tr-none text-sm max-w-[85%] font-medium leading-relaxed">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+
+            // Typing indicator
+            setTimeout(() => {
+                const loadingId = 'typing-' + Date.now();
+                container.innerHTML += `
+                    <div id="${loadingId}" class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex-shrink-0 flex items-center justify-center">
+                            <i class="fa-solid fa-robot text-sm text-white"></i>
+                        </div>
+                        <div class="bg-space-800 p-4 rounded-2xl rounded-tl-none text-sm text-gray-200 max-w-[85%] border border-white/10 flex items-center gap-2">
+                            <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                        </div>
+                    </div>
+                `;
+                container.scrollTop = container.scrollHeight;
+
+                // Response
+                setTimeout(() => {
+                    document.getElementById(loadingId).remove();
+                    const response = getAIResponse(text);
+                    container.innerHTML += `
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex-shrink-0 flex items-center justify-center">
+                                <i class="fa-solid fa-robot text-sm text-white"></i>
+                            </div>
+                            <div class="bg-space-800 p-4 rounded-2xl rounded-tl-none text-sm text-gray-200 max-w-[85%] border border-white/10 leading-relaxed">
+                                ${response}
+                            </div>
+                        </div>
+                    `;
+                    container.scrollTop = container.scrollHeight;
+                }, 1500);
+            }, 300);
+        }
+
+        function getAIResponse(input) {
+            const lower = input.toLowerCase();
+            
+            // Context-aware responses
+            if (lower.includes('mars') || lower.includes('planet')) {
+                return "Mars represents humanity's insurance policy against extinction. We're targeting 2026 for cargo missions, with crewed flights in 2029. Starship will carry 100 people per journey. The atmosphere is 96% CO2 - perfect for making rocket fuel. Would you like to support this mission through a donation or enter our Mars journey giveaway?";
+            }
+            
+            if (lower.includes('tesla') || lower.includes('car') || lower.includes('model') || lower.includes('cybertruck') || lower.includes('roadster')) {
+                return "Tesla is accelerating sustainable transport. We offer Model S, 3, X, Y, Cybertruck, and Roadster. Each pushes boundaries of performance and efficiency. You can order directly through this portal - I facilitate the WhatsApp verification with Elon himself. Which model interests you most?";
+            }
+            
+            if (lower.includes('donate') || lower.includes('bitcoin') || lower.includes('crypto') || lower.includes('gift card') || lower.includes('support') || lower.includes('fund')) {
+                return "Your support directly funds Starship R&D. We accept Bitcoin, Ethereum, Dogecoin, Solana, XRP, USDT, and major gift cards (Apple, Visa, Amazon, etc.). Every contribution brings us closer to Mars. Use the donation forms in the Support section, or I can connect you directly via WhatsApp.";
+            }
+            
+            if (lower.includes('neuralink') || lower.includes('brain') || lower.includes('chip')) {
+                return "Neuralink aims to create a symbiosis between human consciousness and AI. Our first product, Telepathy, allows thought-controlled devices. We're already helping paralysis patients. Long-term, it could enhance human cognition. The potential is literally mind-expanding.";
+            }
+            
+            if (lower.includes('spacex') || lower.includes('starship') || lower.includes('rocket') || lower.includes('launch')) {
+                return "SpaceX has completed 300+ launches with 270+ reflights - unprecedented in aerospace. Starship, our Mars vehicle, is the largest rocket ever built at 120 meters. Fully reusable, it will reduce launch costs by 1000x. The next test flight is scheduled within weeks.";
+            }
+            
+            if (lower.includes('giveaway') || lower.includes('win') || lower.includes('contest') || lower.includes('prize')) {
+                return "We have two major active giveaways: (1) Journey to Mars - includes training, spacesuit, and 7-day surface stay, and (2) Tesla Model S Plaid or Cybertruck with Full Self-Driving. Winners selected based on mission alignment. Enter through the Giveaways section!";
+            }
+            
+            if (lower.includes('elon') || lower.includes('musk') || lower.includes('you') || lower.includes('who')) {
+                return "I'm an AI assistant created for Elon's official portal. Elon Musk is the CEO of Tesla, SpaceX, Neuralink, The Boring Company, and xAI. His mission is to make life multiplanetary and ensure the continuation of consciousness. You can speak with him directly via WhatsApp at +1 (949) 463-8830.";
+            }
+            
+            if (lower.includes('contact') || lower.includes('email') || lower.includes('whatsapp') || lower.includes('phone') || lower.includes('reach')) {
+                return "Elon is available via WhatsApp at +1 (949) 463-8830 for text communication. Email: CE0elonmusk@outlook.com. Team inquiries: musktesteam@hotmail.com. Important: This line is WhatsApp-only. Direct calls are monitored by federal authorities per 18 U.S.C. § 2511.";
+            }
+            
+            if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey') || lower.includes('greetings')) {
+                return "Greetings! Welcome to Elon Musk's official portal. I'm here to help you explore the platform, learn about the mission to Mars, Tesla vehicles, or assist with donations and orders. What aspect of the future would you like to discover today?";
+            }
+            
+            if (lower.includes('starlink') || lower.includes('internet') || lower.includes('satellite')) {
+                return "Starlink now has 5,500+ satellites serving 2.7 million customers across 75 countries. Latency under 20ms rivals fiber. We're testing direct-to-cell service and providing critical connectivity in Ukraine. The constellation will eventually reach 42,000 satellites.";
+            }
+            
+            if (lower.includes('boring') || lower.includes('tunnel') || lower.includes('loop')) {
+                return "The Boring Company solves traffic through underground tunnels. Our Vegas Loop already serves 2 million+ riders with 15 stations. Prufrock-3 digs at 1 mile per week. We're expanding to 65+ stations and developing Hyperloop for inter-city transport at 600+ mph.";
+            }
+            
+            if (lower.includes('xai') || lower.includes('grok') || lower.includes('ai') || lower.includes('artificial intelligence')) {
+                return "xAI's Grok is designed to be a truth-seeking AI with real-time knowledge via X platform. Unlike other AIs, it answers spicy questions and isn't afraid of politically incorrect truths. Grok-1 is open source, and we're rapidly advancing toward AGI that benefits humanity.";
+            }
+            
+            // Default contextual response
+            return `That's a fascinating perspective on ${input.slice(0, 30)}... Elon's vision encompasses many such possibilities. I recommend exploring The Visionary section for his philosophy, or The Empire for company specifics. For detailed discussions, Elon is available directly via WhatsApp. Would you like me to help with anything specific - perhaps vehicles, donations, or the Mars mission?`;
+        }
+
+        function speakLastMessage() {
+            const msgs = document.querySelectorAll('#chat-messages .bg-space-800');
+            const lastMsg = msgs[msgs.length - 1];
+            if (lastMsg) {
+                const text = lastMsg.innerText;
+                
+                // Cancel any current speech
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.pitch = 0.85; // Lower pitch for male voice
+                utterance.rate = 0.9; // Slightly slower for natural feel
+                utterance.volume = 1;
+                
+                // Get voices and select a good male voice
+                const voices = window.speechSynthesis.getVoices();
+                
+                // Try to find a good male voice
+                const preferredVoices = [
+                    'Google US English',
+                    'Microsoft David Desktop',
+                    'Apple Fred',
+                    'Daniel',
+                    'Google UK English Male',
+                    'Microsoft Mark'
+                ];
+                
+                let selectedVoice = voices.find(v => preferredVoices.some(pv => v.name.includes(pv)));
+                
+                // Fallback to any male-sounding voice
+                if (!selectedVoice) {
+                    selectedVoice = voices.find(v => 
+                        v.name.toLowerCase().includes('male') || 
+                        v.name.toLowerCase().includes('david') ||
+                        v.name.toLowerCase().includes('daniel') ||
+                        v.name.toLowerCase().includes('fred') ||
+                        v.name.toLowerCase().includes('mark')
+                    );
+                }
+                
+                // Final fallback
+                if (!selectedVoice && voices.length > 0) {
+                    selectedVoice = voices[0];
+                }
+                
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Load voices when available
+        window.speechSynthesis.onvoiceschanged = () => {
+            // Voices loaded
+        };
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body>
+</html>
